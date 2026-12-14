@@ -16,7 +16,7 @@ configMapGenerator:
   - name: mqtt-pulsar-forwarder
     literals:
     - HEALTH_CHECK_PORT=8080
-    - MQTT_CLEAN_SESSION=false
+    - MQTT_CLEAN_SESSION=true
     - MQTT_CLIENT_ID_SUFFIX_LENGTH=16
     - MQTT_PASSWORD_PATH=/secrets/mqtt-password
     - MQTT_QOS=2
