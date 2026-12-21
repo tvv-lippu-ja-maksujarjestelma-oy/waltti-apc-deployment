@@ -16,3 +16,7 @@ configMapGenerator:
 
 generators:
   - ./ksops-secret-generator.yaml
+images:
+  - name: tvvlmj/waltti-apc-mqtt-mqtt-duplicator
+    newTag: edge
+    digest: sha256:9ca24286100d27aad0971c06f94171736f3b6b03af1b99bf049869430bd4e346
