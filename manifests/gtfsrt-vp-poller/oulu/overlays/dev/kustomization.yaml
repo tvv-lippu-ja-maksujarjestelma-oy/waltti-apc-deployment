@@ -1,0 +1,26 @@
+namespace: dev
+resources:
+  - ../../base
+
+configMapGenerator:
+  - name: gtfsrt-vp-poller-fi-oulu
+    behavior: merge
+    literals:
+      - "HTTP_PASSWORD_PATH=/secrets/http-password"
+      - "HTTP_SLEEP_DURATION_IN_SECONDS=5"
+      - "HTTP_URL=https://oulu.mattersoft.fi/api/gtfsrealtime/v1.0/feed/vehicleposition"
+      - "HTTP_USERNAME_PATH=/secrets/http-username"
+      - "PINO_LOG_LEVEL=debug"
+      - "PULSAR_TOPIC=persistent://apc-sandbox/source/gtfsrt-vp-fi-oulu"
+      # - "PULSAR_OAUTH2_AUDIENCE=urn:sn:pulsar:waltti:alpha"
+      - "PULSAR_SERVICE_URL=pulsar://pulsar-broker.pulsar.svc.cluster.local:6650"
+patches:
+  - path: history-limit.yaml
+  - path: resource-bursting.yaml
+
+generators:
+  - ./ksops-secret-generator.yaml
+images:
+  - name: tvvlmj/http-pulsar-poller
+    newTag: edge
+    digest: sha256:734a077916135d36857ceed5543f734b1245b761b1357607f546a9c7bbd880fa

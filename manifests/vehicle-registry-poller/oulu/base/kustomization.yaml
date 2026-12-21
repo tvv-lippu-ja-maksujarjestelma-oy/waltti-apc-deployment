@@ -1,0 +1,15 @@
+nameSuffix: -fi-oulu
+resources:
+- ../../base
+
+commonLabels:
+  app.kubernetes.io/instance: vehicle-registry-fi-oulu
+  app:  vehicle-registry-poller-fi-oulu
+
+secretGenerator:
+  - name: vehicle-registry-poller
+    literals:
+    - http-username=foo
+    - http-password=bar
+    options:
+      disableNameSuffixHash: true
