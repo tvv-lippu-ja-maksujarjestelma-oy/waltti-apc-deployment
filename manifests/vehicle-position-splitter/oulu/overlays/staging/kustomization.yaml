@@ -1,0 +1,26 @@
+namespace: staging
+resources:
+  - ../../base
+
+configMapGenerator:
+  - name: vehicle-position-splitter-fi-oulu
+    behavior: merge
+    literals:
+      - 'FEED_MAP=[["persistent://apc-staging/source/gtfsrt-vp-fi-oulu","fi:oulu"],["persistent://apc-staging/source/vehicle-catalogue-fi-oulu","fi:oulu"]]'
+      - "PINO_LOG_LEVEL=info"
+      - "PULSAR_GTFSRT_SUBSCRIPTION=vehicle-position-splitter-oulu-sub"
+      - "PULSAR_APC_SUBSCRIPTION=vehicle-position-splitter-oulu-sub"
+      - "PULSAR_GTFSRT_CONSUMER_TOPICS_PATTERN=persistent://apc-staging/source/gtfsrt-vp-fi-oulu"
+      - "PULSAR_PRODUCER_TOPIC=persistent://apc-staging/source/splitted-gtfsrt-vp-fi-oulu"
+      - "PULSAR_VEHICLE_READER_TOPIC=persistent://apc-staging/source/vehicle-catalogue-fi-oulu"
+      - "PULSAR_CACHE_READER_NAME=cache-reader"
+      - "PULSAR_VEHICLE_READER_NAME=vehicle-reader"
+      # - "PULSAR_OAUTH2_AUDIENCE=urn:sn:pulsar:waltti:beta"
+      - "PULSAR_SERVICE_URL=pulsar://pulsar-broker.pulsar.svc.cluster.local:6650"
+
+patches:
+  - path: history-limit.yaml
+  - path: resource-bursting.yaml
+images:
+  - name: tvvlmj/waltti-apc-vehicle-position-splitter
+    digest: sha256:d679a250e23662e2cc9e44c57477d19b5b242d47611ac7b7821a7bfcf28ea96f

@@ -1,0 +1,25 @@
+namespace: staging
+resources:
+  - ../../base
+
+configMapGenerator:
+  - name: gtfsrt-vp-poller-fi-oulu
+    behavior: merge
+    literals:
+      - "HTTP_PASSWORD_PATH=/secrets/http-password"
+      - "HTTP_SLEEP_DURATION_IN_SECONDS=5"
+      - "HTTP_URL=https://oulu.mattersoft.fi/api/gtfsrealtime/v1.0/feed/vehicleposition"
+      - "HTTP_USERNAME_PATH=/secrets/http-username"
+      - "PINO_LOG_LEVEL=info"
+      - "PULSAR_TOPIC=persistent://apc-staging/source/gtfsrt-vp-fi-oulu"
+      # - "PULSAR_OAUTH2_AUDIENCE=urn:sn:pulsar:waltti:beta"
+      - "PULSAR_SERVICE_URL=pulsar://pulsar-broker.pulsar.svc.cluster.local:6650"
+patches:
+  - path: history-limit.yaml
+  - path: resource-bursting.yaml
+
+generators:
+  - ./ksops-secret-generator.yaml
+images:
+  - name: tvvlmj/http-pulsar-poller
+    digest: sha256:e237297566a00b35130f43d1092fea2097708300b15534bd4d412956b76d7f79
