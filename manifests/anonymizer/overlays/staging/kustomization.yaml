@@ -6,6 +6,13 @@ configMapGenerator:
   - name: anonymizer
     behavior: merge
     literals:
+      - >-
+        AUTHORITY_MAP=[
+          ["221","fi:kuopio"],
+          ["209","fi:jyvaskyla"],
+          ["223","fi:lahti"],
+          ["229","fi:oulu"]
+        ]
       - "PINO_LOG_LEVEL=info"
       - "PULSAR_APC_CONSUMER_TOPICS_PATTERN=persistent://apc-staging/aggregated/aggregated-apc-journey"
       - "PULSAR_PRODUCER_TOPIC=persistent://apc-staging/anonymized/anonymized-apc-journey"
